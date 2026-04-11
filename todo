@@ -1,0 +1,10 @@
+##TODO
+loops
+conditionals
+arithmetic
+arrays (or some container)
+
+invalid instructions
+FRAME
+have interpreter emit list of instructions that only get executed if the program is valid
+debugger

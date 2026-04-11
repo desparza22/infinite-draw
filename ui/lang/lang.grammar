@@ -1,0 +1,31 @@
+@top Program { instructions }
+
+instructions { newline* (instruction newline+)* }
+
+instruction { Square | Circle | Assignment | Loop }
+
+Square { "sqr" Value "," Value "," Value }
+Circle { "crl" Value "," Value "," Value }
+
+Assignment { Name "=" Value }
+
+Loop { "for" Name "upto" Value instructions "end" }
+
+Value { addExpr }
+
+addExpr { mulExpr (("+" | "-") mulExpr)* }
+mulExpr { atomExpr (("*" | "/") atomExpr)* }
+atomExpr { number | Name | call | "(" Value ")" }
+call { Name "(" Value ")" }
+
+@tokens {
+  Name { $[a-z_] $[a-z0-9_]* }
+  number { @digit+ (".")? @digit* }
+
+  newline { "\n" }
+  space { " " | "\t" }
+
+  @precedence { "sqr", "crl", "for", "upto", "end", Name }
+}
+
+@skip { space }
