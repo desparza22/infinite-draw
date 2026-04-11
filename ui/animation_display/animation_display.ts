@@ -22,12 +22,13 @@ export class AnimationDisplay {
         frame++;
         this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);
         interpret(this.program, this.ctx, frame);
-        this.requested_animation_id = requestAnimationFrame(loop);
         const to_wait = 1000 / 60 - timestamp;
         if (to_wait > 0) {
           await new Promise((resolve) => setTimeout(resolve, to_wait));
         }
       }
+
+      this.requested_animation_id = requestAnimationFrame(loop);
     };
     this.requested_animation_id = requestAnimationFrame(loop);
   }
